@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART YOUNG PEOPLE - Plataforma de Cursos</title>
+    <link rel="stylesheet" href="/frontend/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid var(--neutral-200);
+            border-top: 5px solid var(--primary-600);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .status-aprobado {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .status-en-curso {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--info);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .status-reprobado {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .progress-bar {
+            width: 100px;
+            height: 8px;
+            background: var(--neutral-200);
+            border-radius: 4px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-500), var(--primary-600));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div id="home-page" class="page active">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    SMART YOUNG PEOPLE
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home-page')">Inicio</a>
+                    <a href="#" onclick="showPage('courses-page')">Cursos</a>
+                    <a href="#" onclick="showPage('login-page')">Iniciar Sesión</a>
+                    <a href="#" onclick="showPage('about-page')">Acerca de</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div style="margin-bottom: 2rem;">
+                    <div style="font-size: 1rem; color: var(--secondary-500); font-weight: 600; letter-spacing: 0.1em; margin-bottom: 1rem;">
+                        PLATAFORMA EDUCATIVA PREMIUM
+                    </div>
+                    <h1>SMART YOUNG PEOPLE</h1>
+                    <p class="hero-subtitle">Formando talento, servimos futuro</p>
+                    <p class="hero-description">
+                        Las mejores oportunidades educativas en las mejores ubicaciones. 
+                        Transformamos jóvenes en profesionales excepcionales para el mundo actual.
+                    </p>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Tasa de empleabilidad</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Cursos disponibles</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">1000+</span>
+                        <span class="stat-label">Estudiantes graduados</span>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary" onclick="showPage('courses-page')">
+                        <i class="fas fa-graduation-cap"></i> Explorar Cursos
+                    </a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('login-page')">
+                        <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">¿Por qué elegir SMART YOUNG PEOPLE?</h2>
+                <p class="section-subtitle">
+                    Combinamos metodologías pedagógicas modernas con experiencia práctica 
+                    para garantizar el éxito de nuestros estudiantes.
+                </p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <h3 class="feature-title">Instructores Expertos</h3>
+                        <p class="feature-description">
+                            Profesionales en activo con amplia experiencia en la industria 
+                            y certificaciones internacionales.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="feature-title">Enfoque Práctico</h3>
+                        <p class="feature-description">
+                            Aprendizaje basado en proyectos reales y casos de estudio 
+                            que replican escenarios del mundo laboral.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <h3 class="feature-title">Networking</h3>
+                        <p class="feature-description">
+                            Conecta con profesionales y compañeros que comparten 
+                            tus intereses y aspiraciones profesionales.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Courses Preview -->
+        <section class="courses-preview">
+            <div class="container">
+                <h2 class="section-title">Cursos Destacados</h2>
+                <p class="section-subtitle">
+                    Programas diseñados para las demandas actuales del mercado laboral
+                </p>
+                
+                <div class="courses-grid-preview">
+                    <div class="course-preview-card">
+                        <div class="course-preview-header">
+                            <h3 class="course-preview-title">Administración de Empresas</h3>
+                            <p>Gestión empresarial moderna</p>
+                        </div>
+                        <div class="course-preview-content">
+                            <ul class="course-features">
+                                <li><i class="fas fa-check"></i> Planificación estratégica</li>
+                                <li><i class="fas fa-check"></i> Gestión del talento humano</li>
+                                <li><i class="fas fa-check"></i> Administración financiera</li>
+                                <li><i class="fas fa-check"></i> Emprendimiento</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary" onclick="showPage('courses-page')" style="width: 100%;">
+                                Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="course-preview-card">
+                        <div class="course-preview-header">
+                            <h3 class="course-preview-title">Contabilidad</h3>
+                            <p>Registros contables & normativa aplicada</p>
+                        </div>
+                        <div class="course-preview-content">
+                            <ul class="course-features">
+                                <li><i class="fas fa-check"></i> Contabilidad general</li>
+                                <li><i class="fas fa-check"></i> Estados financieros</li>
+                                <li><i class="fas fa-check"></i> Normas NIC/NIIF</li>
+                                <li><i class="fas fa-check"></i> Uso de software contable</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary" onclick="showPage('courses-page')" style="width: 100%;">
+                                Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="course-preview-card">
+                        <div class="course-preview-header">
+                            <h3 class="course-preview-title">Computación</h3>
+                            <p>Bases sólidas para el mundo digital</p>
+                        </div>
+                        <div class="course-preview-content">
+                            <ul class="course-features">
+                                <li><i class="fas fa-check"></i> Ofimática (Word, Excel, PowerPoint)</li>
+                                <li><i class="fas fa-check"></i> Internet & productividad</li>
+                                <li><i class="fas fa-check"></i> Herramientas colaborativas</li>
+                                <li><i class="fas fa-check"></i> Seguridad básica</li>
+                            </ul>
+                            <a href="#" class="btn btn-primary" onclick="showPage('courses-page')" style="width: 100%;">
+                                Ver Detalles
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="cta-title">¿Listo para transformar tu futuro?</h2>
+                <p class="cta-description">
+                    Únete a miles de estudiantes que ya están construyendo su carrera profesional 
+                    con SMART YOUNG PEOPLE. Educación de calidad, resultados comprobables.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-accent" onclick="showPage('courses-page')">
+                        <i class="fas fa-book-open"></i> Ver Todos los Cursos
+                    </a>
+                    <a href="#" class="btn btn-secondary" onclick="showPage('login-page')">
+                        <i class="fas fa-user-plus"></i> Crear Cuenta
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div>
+                        <div class="footer-logo">
+                            <i class="fas fa-graduation-cap"></i>
+                            SMART YOUNG PEOPLE
+                        </div>
+                        <p class="footer-description">
+                            Formando talento, servimos futuro. Las mejores oportunidades educativas 
+                            en las mejores ubicaciones.
+                        </p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Enlaces Rápidos</h4>
+                        <ul>
+                            <li><a href="#" onclick="showPage('home-page')">Inicio</a></li>
+                            <li><a href="#" onclick="showPage('courses-page')">Cursos</a></li>
+                            <li><a href="#" onclick="showPage('about-page')">Acerca de</a></li>
+                            <li><a href="#" onclick="showPage('login-page')">Iniciar Sesión</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Contacto</h4>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> info@smartyoungpeople.edu</li>
+                            <li><i class="fas fa-phone"></i> +505 8515-7252</li>
+                            <li><i class="fas fa-map-marker-alt"></i> Alamira, Distrito III de Managua</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2025 SMART YOUNG PEOPLE. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Página de Cursos -->
+    <div id="courses-page" class="page">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    SMART YOUNG PEOPLE
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home-page')">Inicio</a>
+                    <a href="#" onclick="showPage('login-page')">Iniciar Sesión</a>
+                    <a href="#" onclick="showPage('about-page')">Acerca de</a>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="content-page">
+            <div class="container">
+                <h2 class="page-title">Nuestros Cursos Disponibles</h2>
+                <p style="text-align: center; color: var(--neutral-600); margin-bottom: 2rem;">
+                    6 cursos profesionales diseñados para el mercado laboral actual
+                </p>
+                
+                <div class="courses-grid" id="courses-container">
+                </div>
+                
+                <!-- Loading indicator -->
+                <div id="courses-loading" style="text-align: center; padding: 3rem;">
+                    <div class="loading-spinner"></div>
+                    <p style="color: var(--neutral-500); margin-top: 1rem;">Cargando cursos...</p>
+                </div>
+                
+                <div id="courses-error" style="display: none; text-align: center; padding: 3rem;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: var(--error); margin-bottom: 1rem;"></i>
+                    <h3>Error al cargar los cursos</h3>
+                    <p>No se pudieron cargar los cursos. Intenta recargar la página.</p>
+                    <button onclick="loadCourses()" class="btn btn-primary" style="margin-top: 1rem;">
+                        <i class="fas fa-redo"></i> Reintentar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página de Inicio de Sesión -->
+    <div id="login-page" class="page">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    SMART YOUNG PEOPLE
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home-page')">Inicio</a>
+                    <a href="#" onclick="showPage('courses-page')">Cursos</a>
+                    <a href="#" onclick="showPage('about-page')">Acerca de</a>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="content-page">
+            <div class="container">
+                <div class="login-container">
+                    <h2>Iniciar Sesión</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">Usuario</label>
+                            <input type="text" id="username" required placeholder="Ingresa tu usuario">
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" required placeholder="Ingresa tu contraseña">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            Ingresar
+                        </button>
+                    </form>
+                    <div id="login-message" style="margin-top: 1.5rem; text-align: center;"></div>
+                    <p style="text-align: center; margin-top: 2rem; color: var(--neutral-600);">
+                        ¿No tienes cuenta? 
+                        <a href="#" style="color: var(--primary-600); font-weight: 500;" onclick="showRegisterForm()">
+                            Regístrate aquí
+                        </a>
+                    </p>
+                </div>
+
+                <!-- Formulario de Registro -->
+                <div class="login-container" id="register-container" style="display: none; margin-top: 3rem;">
+                    <h2>Crear Cuenta</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="reg-name">Nombre Completo</label>
+                            <input type="text" id="reg-name" required placeholder="Nombre y apellidos">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email</label>
+                            <input type="email" id="reg-email" required placeholder="tu@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-username">Usuario</label>
+                            <input type="text" id="reg-username" required placeholder="Elige un usuario">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Contraseña</label>
+                            <input type="password" id="reg-password" required placeholder="Crea una contraseña segura">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-career">Carrera</label>
+                            <input type="text" id="reg-career" required placeholder="Tu carrera de interés">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            Registrarse
+                        </button>
+                    </form>
+                    <div id="register-message" style="margin-top: 1.5rem; text-align: center;"></div>
+                    <p style="text-align: center; margin-top: 2rem; color: var(--neutral-600);">
+                        ¿Ya tienes cuenta? 
+                        <a href="#" style="color: var(--primary-600); font-weight: 500;" onclick="showLoginForm()">
+                            Inicia sesión aquí
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Acerca de Nosotros -->
+    <div id="about-page" class="page">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    SMART YOUNG PEOPLE
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="showPage('home-page')">Inicio</a>
+                    <a href="#" onclick="showPage('courses-page')">Cursos</a>
+                    <a href="#" onclick="showPage('login-page')">Iniciar Sesión</a>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="content-page">
+            <div class="container">
+                <h2 class="page-title">Acerca de Nosotros</h2>
+                <div class="about-content">
+                    <p style="font-size: 1.2rem; color: var(--neutral-600); margin-bottom: 2rem; line-height: 1.6;">
+                       Smart Young People surge para ofrecer formación práctica y accesible a jóvenes que buscan incorporarse al mundo laboral,
+                        desarrollando habilidades técnicas, profesionales y emprendedoras.
+                    </p>
+                    <p style="font-size: 1.2rem; color: var(--neutral-600); margin-bottom: 3rem; line-height: 1.6;">
+                        Nuestro proyecto combina capacitación con vinculación directa a oportunidades de empleo, asegurando que los estudiantes accedan 
+                        a experiencias reales que fortalezcan su perfil profesional
+                    </p>
+                    
+                    <div class="mission-vision-grid">
+                        <div class="mission-card">
+                            <h3>Misión</h3>
+                            <p>Capacitar y acompañar a jóvenes en el desarrollo integral de sus habilidades técnicas, profesionales y emprendedoras, brindando formación práctica y relevante para el mercado laboral.
+                                Smart Young People facilita la conexión entre los estudiantes y oportunidades de empleo reales, ofreciendo un entorno educativo accesible, innovador y orientado a resultados que fortalece
+                                 la empleabilidad, el crecimiento personal y el espíritu emprendedor.</p>
+                        </div>
+                        <div class="vision-card">
+                            <h3>Visión</h3>
+                            <p>Ser el centro de formación juvenil líder en Nicaragua, reconocido por su modelo educativo innovador que combina teoría, práctica y vinculación directa con oportunidades laborales reales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel del Estudiante -->
+    <div id="student-panel" class="page">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    SMART YOUNG PEOPLE - Panel Estudiantil
+                </div>
+                <div class="nav-links">
+                    <a href="#" onclick="logout()">Cerrar Sesión</a>
+                </div>
+            </div>
+        </nav>
+        
+        <div class="content-page">
+            <div class="container">
+                <h2 class="page-title" id="welcome-message">Bienvenido, Estudiante</h2>
+                
+                <div class="dashboard">
+                    <div class="student-sidebar">
+                        <h3>Mi Panel</h3>
+                        <ul>
+                            <li><a href="#" class="active" onclick="showStudentSection('grades')">
+                                <i class="fas fa-chart-bar"></i> Mis Calificaciones
+                            </a></li>
+                            <li><a href="#" onclick="showStudentSection('courses')">
+                                <i class="fas fa-book"></i> Mis Cursos
+                            </a></li>
+                            <li><a href="#" onclick="showStudentSection('profile')">
+                                <i class="fas fa-user"></i> Mi Perfil
+                            </a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="student-content">
+                        <!-- Sección de Calificaciones -->
+                        <div id="grades-section" class="student-section active">
+                            <h3 class="section-title">Mis Calificaciones</h3>
+                            <table class="grades-table">
+                                <thead>
+                                    <tr>
+                                        <th>Curso</th>
+                                        <th>Calificación</th>
+                                        <th>Estado</th>
+                                        <th>Fecha</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="grades-table-body">
+                                    <!-- Las calificaciones se cargarán dinámicamente -->
+                                    <tr>
+                                        <td colspan="4" style="text-align: center; color: var(--neutral-500); padding: 2rem;">
+                                            <i class="fas fa-graduation-cap" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                                            <p>Cargando calificaciones...</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Sección de Cursos -->
+                        <div id="courses-section" class="student-section">
+                            <h3 class="section-title">Mis Cursos</h3>
+                            <table class="courses-table">
+                                <thead>
+                                    <tr>
+                                        <th>Curso</th>
+                                        <th>Instructor</th>
+                                        <th>Horario</th>
+                                        <th>Progreso</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="courses-table-body">
+                                    <!-- Los cursos del estudiante se cargarán dinámicamente -->
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: var(--neutral-500); padding: 2rem;">
+                                            <i class="fas fa-book" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                                            <p>Cargando tus cursos...</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Sección de Perfil -->
+                        <div id="profile-section" class="student-section">
+                            <h3 class="section-title">Mi Perfil</h3>
+                            <div style="display: grid; grid-template-columns: 150px 1fr; gap: 2rem; align-items: center;">
+                                <div style="width: 150px; height: 150px; background: linear-gradient(135deg, var(--primary-500), var(--primary-600)); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <h4 style="margin-bottom: 1rem; color: var(--neutral-900);">Información del Estudiante</h4>
+                                    <p><strong>Nombre:</strong> <span id="student-name">Cargando...</span></p>
+                                    <p><strong>Email:</strong> <span id="student-email">Cargando...</span></p>
+                                    <p><strong>Carrera:</strong> <span id="student-career">Cargando...</span></p>
+                                    <p><strong>Semestre:</strong> <span id="student-semester">Cargando...</span></p>
+                                    <p><strong>Usuario:</strong> <span id="student-username">Cargando...</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/frontend/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            if (document.getElementById('courses-page')?.classList.contains('active')) {
+                setTimeout(() => {
+                    const loading = document.getElementById('courses-loading');
+                    if (loading) loading.style.display = 'none';
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
